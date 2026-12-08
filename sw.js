@@ -13,7 +13,7 @@
  * same-origin files; user images are never stored.
  */
 
-const CACHE_VERSION = 'copia-segura-v10';
+const CACHE_VERSION = 'copia-segura-v11';
 
 // Must list EVERY module: a missing one breaks the app offline, and offline is
 // the privacy proof.
@@ -38,6 +38,7 @@ const FILES = [
   './js/export.js',
   './js/sample.js',
   './assets/icono.svg',
+  './assets/fonts/atkinson-latin.woff2',
   './manifest.json',
 ];
 

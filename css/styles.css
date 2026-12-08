@@ -200,8 +200,8 @@ body.working .site-links {
   max-width: 13em;
   font-size: clamp(2.1rem, 1.3rem + 3.9vw, 3.2rem);
   font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -370,7 +370,7 @@ body.working .site-links {
 .faq h2 {
   font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.75rem);
   line-height: 1.15;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   margin-bottom: 1.4rem;
 }
 
@@ -536,7 +536,7 @@ body.working .site-links {
 .step-header h2 {
   font-size: clamp(1.35rem, 1.05rem + 1.5vw, 1.8rem);
   line-height: 1.15;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
 }
 
 .step-header h2:focus {
@@ -733,6 +733,16 @@ button:disabled {
   width: 100%;
   border-color: var(--blue-text);
   color: var(--blue-text);
+}
+
+/* The one button that destroys data is the colour of the bar it draws. */
+.primary.ink {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.primary.ink:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(15, 31, 48, 0.35);
 }
 
 .tertiary {
@@ -1038,11 +1048,13 @@ button:disabled {
   flex: none;
 }
 
+/* The colour of the text, which is the colour of the ink: near black on the
+   light theme, and it flips with the theme so the bar never disappears. */
 .guide-list.to-cover summary::before {
   width: 1.05rem;
   height: 0.5rem;
   border-radius: 2px;
-  background: var(--red);
+  background: var(--text);
 }
 
 .guide-list.to-keep summary::before {
@@ -1172,12 +1184,16 @@ button:disabled {
   color: var(--text-muted);
 }
 
-/* Monospace here is not a style: it is a code someone will copy by hand. */
+/* A code someone will copy by hand. It is set in the site typeface, not in a
+   monospace one, because this is the face that tells 0 from O and l from I;
+   the system monospace differs on every device and often does not. */
 .code output,
 .code strong {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color: var(--text);
-  letter-spacing: 0.06em;
+  font-size: 1.12em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
 }
 
 .code .link-button {

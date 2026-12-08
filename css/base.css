@@ -15,6 +15,25 @@
  * the photo of their ID on a phone.
  */
 
+/* ---------- typeface ----------
+ *
+ * Atkinson Hyperlegible Next, under the SIL Open Font License. Chosen for
+ * what it was drawn for: every letter is told apart from its lookalikes, and
+ * this tool asks people to copy a code by hand (0 and O, l and I).
+ * Served from this origin like every other file, so the "no third parties"
+ * rule holds. One variable file covers every weight. Where the file cannot be
+ * loaded the system face takes over and nothing breaks.
+ * Source and checksum: assets/fonts/LEEME.md
+ */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/atkinson-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ---------- themes ----------
  *
  * Light by default; dark when the system asks for it unless the user chose
@@ -66,6 +85,8 @@
   --shadow-lg: 0 10px 30px rgba(15, 31, 48, 0.14);
 
   --gutter: 1rem;
+
+  --font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 /* Dark by system preference... */
@@ -141,7 +162,7 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   color: var(--text);
   background: var(--bg);
@@ -240,13 +261,13 @@ body {
   color: var(--text);
   font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
 .brand-mark {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2rem;
+  height: 2rem;
   flex: none;
 }
 

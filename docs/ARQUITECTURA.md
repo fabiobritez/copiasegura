@@ -210,7 +210,9 @@ copiasegura/
 │   ├── OFUSCACION.md     # modelo de amenazas del ocultamiento
 │   ├── DOCUMENTOS.md     # qué contiene el DNI y qué conviene tapar
 │   └── VERIFICACION.md
-├── assets/icono.svg
+├── assets/
+│   ├── icono.svg
+│   └── fonts/            # tipografía Atkinson Hyperlegible Next (OFL), servida desde el propio sitio
 ├── sw.js
 └── manifest.json
 ```
