@@ -232,7 +232,15 @@ class Editor {
     if (g.dragRect) {
       const r = this._normalizeRect(g.dragRect);
       ctx.save();
-      ctx.strokeStyle = '#2563eb';
+      // Red like the zones it is about to become.
+      ctx.fillStyle = 'rgba(198, 40, 40, 0.18)';
+      ctx.fillRect(
+        r.x * this.scale,
+        r.y * this.scale,
+        r.width * this.scale,
+        r.height * this.scale
+      );
+      ctx.strokeStyle = '#c62828';
       ctx.setLineDash([6, 4]);
       ctx.lineWidth = 2;
       ctx.strokeRect(
@@ -266,7 +274,7 @@ class Editor {
     ctx.moveTo(p[0].x, p[0].y);
     for (let i = 1; i < 4; i++) ctx.lineTo(p[i].x, p[i].y);
     ctx.closePath();
-    ctx.strokeStyle = '#3b82f6';
+    ctx.strokeStyle = '#74acdf';
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -277,13 +285,13 @@ class Editor {
       ctx.arc(q.x, q.y, 13, 0, Math.PI * 2);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
-      ctx.strokeStyle = '#1d4ed8';
+      ctx.strokeStyle = '#0b5cab';
       ctx.lineWidth = 3.5;
       ctx.stroke();
       // Centre dot: the exact vertex the user aims at.
       ctx.beginPath();
       ctx.arc(q.x, q.y, 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#1d4ed8';
+      ctx.fillStyle = '#0b5cab';
       ctx.fill();
     }
     ctx.restore();
@@ -299,9 +307,9 @@ class Editor {
     ];
     ctx.save();
     if (zone.active) {
-      ctx.fillStyle = 'rgba(220, 38, 38, 0.35)';
+      ctx.fillStyle = 'rgba(198, 40, 40, 0.35)';
       ctx.fillRect(x, y, w, h);
-      ctx.strokeStyle = '#dc2626';
+      ctx.strokeStyle = '#c62828';
       ctx.lineWidth = 2;
     } else {
       ctx.strokeStyle = '#94a3b8';
@@ -317,7 +325,7 @@ class Editor {
       const ty = y > 18 ? y - 6 : y + h + 14;
       ctx.fillStyle = 'rgba(255,255,255,0.85)';
       ctx.fillRect(x - 2, ty - 11, textWidth + 8, 15);
-      ctx.fillStyle = zone.active ? '#b91c1c' : '#475569';
+      ctx.fillStyle = zone.active ? '#a61b1b' : '#475569';
       ctx.fillText(zone.label, x + 2, ty);
     }
     ctx.restore();

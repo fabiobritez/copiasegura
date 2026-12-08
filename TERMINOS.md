@@ -11,9 +11,8 @@ Al usarla, aceptás estos términos.
 libre de errores, que esté siempre disponible, ni que resulte adecuada para un propósito
 determinado.
 
-Esto no es una fórmula de estilo: es una herramienta gratuita mantenida sin financiamiento. Se
-publica el código completo justamente para que cualquiera pueda revisarlo, auditarlo y decidir por
-sí mismo si confiar en él. Esa verificación es responsabilidad de quien usa la herramienta, y el
+La razón es práctica: es una herramienta gratuita, mantenida sin financiamiento. El código completo
+está publicado para que cualquiera pueda revisarlo, auditarlo y decidir por su cuenta si la usa. Esa verificación es responsabilidad de quien usa la herramienta, y el
 proyecto le da los medios para hacerla en [la guía de verificación](verificacion.html).
 
 Esta cláusula complementa la exclusión de garantía de las secciones 15 y 16 de la
@@ -46,8 +45,7 @@ imposibilidad de uso de la herramienta. Esto incluye, sin limitarse a:
 - El uso que un tercero haga del documento una vez compartido.
 - Fallas, interrupciones o indisponibilidad del servicio.
 
-**Revisá siempre el resultado antes de compartirlo.** La herramienta asiste, no reemplaza tu
-criterio.
+**Revisá siempre el resultado antes de compartirlo:** la decisión de qué mandar es tuya.
 
 ## 4. No se recolectan datos
 
@@ -55,8 +53,8 @@ La aplicación no recoge, almacena ni transmite información personal. Las imág
 íntegramente en tu navegador y nunca se envían a ningún servidor.
 
 Lo único que se guarda en tu dispositivo es la preferencia de modo claro u oscuro, y solo si tocás
-ese selector. No es un identificador ni permite reconocerte: es una clave `copia-segura:theme` cuyo
-valor es la palabra `light` o `dark`, es decir, claro u oscuro.
+ese selector. Es una clave `copia-segura:theme` cuyo valor es la palabra `light` o `dark`, es decir,
+claro u oscuro, y no sirve para identificarte.
 
 Como no existe tratamiento ni almacenamiento de datos personales, no se constituye base de datos
 alguna en los términos de la Ley 25.326 de Protección de los Datos Personales de la República
@@ -75,7 +73,7 @@ código.
 
 Verificá siempre que estás en el dominio oficial. Las versiones modificadas no pueden usar el
 nombre "Copia Segura" según la [política de marca](TRADEMARK.md), pero eso no impide que alguien lo
-haga igual: comprobalo vos mismo, con los métodos de
+haga igual. Lo más seguro es comprobarlo por tu cuenta, con los métodos de
 [la guía de verificación](verificacion.html).
 
 ## 6. Requisitos del destinatario

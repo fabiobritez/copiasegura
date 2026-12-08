@@ -25,50 +25,72 @@
  * Colours come in two families because one blue cannot do both jobs: the one
  * used as a BACKGROUND under white text must be dark, while the one used as
  * TEXT over the page background has to flip between themes to keep contrast.
+ *
+ * The palette is taken from the object the tool works on: the celeste of the
+ * card, the ink of a redaction bar, and red and green only where they mean
+ * "cover this" and "leave this".
  */
 
 :root {
   /* solid colours: they carry white text on top */
-  --blue: #1d4ed8;
-  --blue-light: #3b82f6;
-  --red: #dc2626;
-  --green: #15803d;
-  --violet: #7c3aed;
+  --blue: #0b5cab;
+  --blue-light: #4d94d6;
+  --celeste: #74acdf;
+  --red: #c62828;
+  --green: #1a7f4b;
+  --violet: #6d4bc4;
 
   /* the same colours, but for use as text over the background */
-  --blue-text: #1d4ed8;
-  --red-text: #b91c1c;
-  --green-text: #15803d;
+  --blue-text: #0b5cab;
+  --red-text: #a61b1b;
+  --green-text: #166b3f;
+
+  /* tints: washes of the brand colours, for selected and highlighted states */
+  --blue-soft: rgba(116, 172, 223, 0.22);
+  --red-soft: rgba(198, 40, 40, 0.08);
+  --green-soft: rgba(26, 127, 75, 0.1);
 
   /* surfaces and typography */
-  --text: #1f2937;
-  --text-muted: #5b6675;
-  --border: #e2e8f0;
-  --bg: #f4f7fb;
+  --text: #0f1f30;
+  --text-muted: #526274;
+  --border: #d5dee8;
+  --bg: #f4f7fa;
   --panel: #ffffff;
-  --panel-subtle: #f8fafc;
+  --panel-subtle: #eaf0f6;
+  /* the mat the photo sits on while it is being edited */
+  --stage: #dbe4ec;
 
-  --radius: 12px;
-  --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
-  --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.12);
+  --radius: 10px;
+  --radius-small: 7px;
+  --shadow: 0 4px 16px rgba(15, 31, 48, 0.07);
+  --shadow-lg: 0 10px 30px rgba(15, 31, 48, 0.14);
+
+  --gutter: 1rem;
 }
 
 /* Dark by system preference... */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --blue: #2563eb;
-    --blue-light: #3b82f6;
-    --blue-text: #7cb0ff;
-    --red-text: #fca5a5;
-    --green-text: #6ee7a8;
+    --blue: #1668c7;
+    --blue-light: #5aa5ec;
+    --blue-text: #8cc2f7;
+    --red: #cf3a3a;
+    --red-text: #ffa8a0;
+    --green: #1f8a52;
+    --green-text: #7ddfa6;
     --violet: #a78bfa;
 
-    --text: #e6edf6;
-    --text-muted: #9aa8bd;
-    --border: #2c3a4f;
-    --bg: #0d1626;
-    --panel: #16213a;
-    --panel-subtle: #1b2942;
+    --blue-soft: rgba(116, 172, 223, 0.16);
+    --red-soft: rgba(207, 58, 58, 0.14);
+    --green-soft: rgba(31, 138, 82, 0.16);
+
+    --text: #e8eff6;
+    --text-muted: #9bb0c5;
+    --border: #293a4f;
+    --bg: #0b1420;
+    --panel: #121e2e;
+    --panel-subtle: #18273a;
+    --stage: #060b12;
 
     --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -77,19 +99,26 @@
 
 /* ...or by an explicit choice of the user. */
 :root[data-theme="dark"] {
-  --blue: #2563eb;
-  --blue-light: #3b82f6;
-  --blue-text: #7cb0ff;
-  --red-text: #fca5a5;
-  --green-text: #6ee7a8;
+  --blue: #1668c7;
+  --blue-light: #5aa5ec;
+  --blue-text: #8cc2f7;
+  --red: #cf3a3a;
+  --red-text: #ffa8a0;
+  --green: #1f8a52;
+  --green-text: #7ddfa6;
   --violet: #a78bfa;
 
-  --text: #e6edf6;
-  --text-muted: #9aa8bd;
-  --border: #2c3a4f;
-  --bg: #0d1626;
-  --panel: #16213a;
-  --panel-subtle: #1b2942;
+  --blue-soft: rgba(116, 172, 223, 0.16);
+  --red-soft: rgba(207, 58, 58, 0.14);
+  --green-soft: rgba(31, 138, 82, 0.16);
+
+  --text: #e8eff6;
+  --text-muted: #9bb0c5;
+  --border: #293a4f;
+  --bg: #0b1420;
+  --panel: #121e2e;
+  --panel-subtle: #18273a;
+  --stage: #060b12;
 
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -120,7 +149,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
+  padding: var(--gutter);
 }
 
 /* Skip link: invisible until keyboard navigation reaches it. */
@@ -142,21 +171,26 @@ body {
 /* ---------- footer ---------- */
 
 .footer {
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  padding: 1.25rem 0 0.5rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.35rem 1.4rem;
+  margin-top: 2.5rem;
+  padding: 1.25rem 0 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
 }
 
 .footer a {
   color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.3rem 0;
 }
 
 .footer a:hover {
   color: var(--blue-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 
@@ -175,10 +209,6 @@ body {
     min-height: 44px;
   }
 
-  .button-row.main button {
-    flex: 1 1 auto;
-  }
-
   input[type="radio"],
   input[type="checkbox"] {
     width: 1.15rem;
@@ -187,23 +217,81 @@ body {
 }
 
 
-/* ---------- theme toggle ----------
+/* ---------- site header ----------
  *
- * Deliberately discreet: it is a preference, not a product feature. It sits
- * in the corner in muted text colour and only takes colour on hover, so it
- * does not compete with the five-step flow.
+ * The same bar on every page: the mark on the left always leads back to the
+ * tool, and the two long-form pages are one tap away. It bleeds to the edges
+ * of the viewport by undoing the body gutter.
  */
 
-.header {
-  position: relative;
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: calc(-1 * var(--gutter)) calc(-1 * var(--gutter)) 0;
+  padding: 0.65rem var(--gutter);
 }
 
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+}
+
+.site-links {
+  display: flex;
+  gap: 1.3rem;
+  margin-left: auto;
+  font-size: 0.92rem;
+}
+
+.site-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.45rem 0;
+  white-space: nowrap;
+}
+
+.site-links a:hover {
+  color: var(--text);
+}
+
+.site-links a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--celeste);
+}
+
+/* Narrow phones: the second link does not fit next to the name. It is still
+   in the footer of every page. */
+@media (max-width: 480px) {
+  .site-links .secondary-link {
+    display: none;
+  }
+}
+
+/* ---------- theme toggle ----------
+ *
+ * Deliberately discreet: it is a preference, not a product feature. Muted
+ * until hovered, so it does not compete with the flow.
+ */
+
 .theme-toggle {
-  position: absolute;
-  top: 0;
-  right: 0;
   display: grid;
   place-items: center;
+  flex: none;
   width: 2.4rem;
   height: 2.4rem;
   padding: 0;
@@ -213,6 +301,11 @@ body {
   color: var(--text-muted);
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+/* Without a link list before it, the toggle is what goes to the right. */
+.site-header > .brand + .theme-toggle {
+  margin-left: auto;
 }
 
 .theme-toggle:hover {
@@ -238,11 +331,4 @@ body {
 
 :root[data-theme="dark"] .to-dark {
   display: none;
-}
-
-@media (max-width: 420px) {
-  .theme-toggle {
-    width: 2.1rem;
-    height: 2.1rem;
-  }
 }

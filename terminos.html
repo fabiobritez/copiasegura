@@ -6,7 +6,7 @@
     <title>Términos de uso · Copia Segura</title>
     <meta name="description" content="Términos de uso de Copia Segura: alcance, garantías, limitación de responsabilidad y tratamiento de datos.">
     <link rel="icon" type="image/svg+xml" href="assets/icono.svg">
-    <meta name="theme-color" content="#f4f7fb">
+    <meta name="theme-color" content="#f4f7fa">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/document.css">
     <script src="js/theme.js"></script>
@@ -14,7 +14,23 @@
 <body>
     <a class="skip-link" href="#content">Saltar al contenido</a>
 
-    <header class="header">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Copia Segura, volver a la herramienta">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 3 7 13v19c0 16 10.5 25.5 25 29 14.5-3.5 25-13 25-29V13Z" fill="#0b5cab"/>
+                <path d="M32 3 7 13v19c0 16 10.5 25.5 25 29Z" fill="#74acdf" opacity=".55"/>
+                <rect x="17" y="27" width="30" height="9" rx="2.5" fill="#0f172a"/>
+                <rect x="17" y="41" width="19" height="5" rx="2.5" fill="#ffffff" opacity=".9"/>
+                <rect x="40" y="41" width="7" height="5" rx="2.5" fill="#ffffff" opacity=".5"/>
+            </svg>
+            <span class="brand-name">Copia Segura</span>
+        </a>
+
+        <nav class="site-links" aria-label="Sitio">
+            <a class="secondary-link" href="como-funciona.html">Cómo funciona</a>
+            <a href="verificacion.html">Cómo comprobarlo</a>
+        </nav>
+
         <button type="button" id="btnTheme" class="theme-toggle" aria-label="Cambiar a modo oscuro">
             <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true" fill="none"
                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -45,10 +61,10 @@
         <div class="panel-fact">
             <h4>Resumen, sin perjuicio de lo que sigue</h4>
             <p>
-                La herramienta se ofrece sin garantías. No recogemos ningún dato: tus imágenes se
+                La herramienta se ofrece sin garantías. No se recoge ningún dato: tus imágenes se
                 procesan en tu navegador y nunca se transmiten. Sirve para proteger documentos
                 propios, no ajenos ni falsificados. Revisá siempre el resultado antes de
-                compartirlo. No respondemos por versiones que otras personas hosteen.
+                compartirlo. El proyecto no responde por versiones que otras personas hosteen.
             </p>
         </div>
 
@@ -75,9 +91,9 @@
                 adecuada para un propósito determinado.
             </p>
             <p>
-                Esto no es una fórmula de estilo. Es una herramienta gratuita, mantenida sin
-                financiamiento. Se publica el código completo justamente para que cualquiera pueda
-                revisarlo, auditarlo y decidir por sí mismo si confiar en él. Esa verificación es
+                La razón es práctica: es una herramienta gratuita, mantenida sin financiamiento. El
+                código completo está publicado para que cualquiera pueda revisarlo, auditarlo y
+                decidir por su cuenta si la usa. Esa verificación es
                 tu responsabilidad, y el proyecto te da los medios para hacerla: la
                 <a href="como-funciona.html#verificar">guía de verificación</a> explica cómo
                 comprobar cada afirmación.
@@ -123,8 +139,7 @@
                 <li>Fallas, interrupciones o indisponibilidad del servicio.</li>
             </ul>
             <blockquote class="pull-quote">
-                Revisá siempre el resultado antes de compartirlo. La herramienta asiste; no
-                reemplaza tu criterio.
+                Revisá siempre el resultado antes de compartirlo: la decisión de qué mandar es tuya.
             </blockquote>
         </section>
 
@@ -136,9 +151,9 @@
             </p>
             <p>
                 Lo único que se guarda en tu dispositivo es la preferencia de modo claro u oscuro, y
-                solo si tocás ese selector. No es un identificador ni permite reconocerte: es una
+                solo si tocás ese selector. Es una
                 clave <code>copia-segura:theme</code> cuyo valor es la palabra <code>light</code>
-                o <code>dark</code>, es decir, claro u oscuro. Podés comprobarlo en las herramientas
+                o <code>dark</code>, es decir, claro u oscuro, y no sirve para identificarte. Podés comprobarlo en las herramientas
                 de desarrollo de tu navegador.
             </p>
             <p>
@@ -165,8 +180,8 @@
             <p>
                 Verificá siempre que estás en el dominio oficial. Las versiones modificadas no
                 pueden usar el nombre «Copia Segura» según la política de marca del proyecto, pero
-                eso no impide que alguien lo haga igual. La defensa práctica no es confiar en el
-                nombre sino comprobar por tu cuenta, con los métodos descritos en
+                eso no impide que alguien lo haga igual. Lo más seguro es comprobarlo por tu
+                cuenta, con los métodos descritos en
                 <a href="como-funciona.html#verificar">cómo verificar que nada se sube</a>.
             </p>
         </section>
@@ -216,11 +231,11 @@
     </main>
 
     <footer class="footer">
-        <a href="https://github.com/fabiobritez/copiasegura" target="_blank" rel="noopener noreferrer">Código fuente</a>
-        <span aria-hidden="true">·</span>
+        <a href="index.html">La herramienta</a>
         <a href="como-funciona.html">Cómo funciona</a>
-        <span aria-hidden="true">·</span>
-        <a href="verificacion.html">Verificá la privacidad</a>
+        <a href="verificacion.html">Comprobá la privacidad</a>
+        <a href="terminos.html">Términos</a>
+        <a href="https://github.com/fabiobritez/copiasegura" target="_blank" rel="noopener noreferrer">Código fuente</a>
     </footer>
     <script src="js/navigation.js"></script>
 </body>

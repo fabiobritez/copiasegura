@@ -40,10 +40,8 @@ html.reading .section {
 }
 
 .doc-cover .category {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
@@ -73,10 +71,8 @@ html.reading .section {
 }
 
 .toc h2 {
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 0.85rem;
 }
@@ -133,11 +129,11 @@ html.reading .section {
 
 .section > h2 .number {
   display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .section h3 {
@@ -198,15 +194,14 @@ html.reading .section {
 }
 
 .panel-fact h4 {
-  font-size: 0.72rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 0.7rem;
+  color: var(--text);
+  margin-bottom: 0.6rem;
 }
 
-.panel-fact p:last-child {
+.panel-fact p:last-child,
+.panel-fact ul:last-child {
   margin-bottom: 0;
 }
 
@@ -508,9 +503,8 @@ html.reading .section {
 }
 
 .doc th {
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--text-muted);
   border-bottom-color: var(--text-muted);
 }
@@ -546,10 +540,8 @@ html.reading .section {
 }
 
 .demo-cell h4 {
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -675,7 +667,7 @@ html.reading .section {
   font-weight: 600;
   color: var(--blue-text);
   text-decoration: none;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .back-to-app:hover {
@@ -684,6 +676,7 @@ html.reading .section {
 
 @media print {
   .theme-toggle,
+  .site-links,
   .doc-nav,
   .demo-controls {
     display: none;
@@ -833,6 +826,13 @@ html.reading .section {
   body {
     --side-margin: 20rem;   /* 1.5 gutter + 13 index + 3.5 separation */
     padding-left: 17.5rem;
+  }
+
+  /* The site bar still spans the whole window: it undoes the column the body
+     reserves for the index. */
+  .site-header {
+    margin-left: -17.5rem;
+    padding-left: 1.5rem;
   }
 
   .toc-side {

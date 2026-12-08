@@ -28,7 +28,7 @@ impreso: el número impreso es secundario porque su contenido ya viaja dentro de
 
 ## 2. Por qué el número de trámite es el dato crítico
 
-El número de trámite **combinado con el número de DNI** es la llave que usan ANSES, AFIP, Mi
+El número de trámite **combinado con el número de DNI** es la llave que usan ANSES, ARCA (ex AFIP), Mi
 Argentina, bancos y telefónicas para validar identidad en línea. Es el par de datos con el que se
 abren cuentas a nombre de otra persona.
 

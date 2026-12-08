@@ -15,8 +15,8 @@ existen y cómo se cierran) vive en [OFUSCACION.md](OFUSCACION.md).
 
 **La más importante del proyecto.**
 
-La propuesta de valor de Copia Segura no es "procesamos tu DNI localmente". Eso lo dice cualquiera.
-Es *"podés comprobar que lo procesamos localmente"*. Esa diferencia es el producto entero.
+Lo que Copia Segura ofrece es que cualquiera pueda comprobar que el documento se procesa
+localmente. El resto del diseño se subordina a eso.
 
 Un bundle minificado destruye esa propiedad. Un usuario que abre un `index-D4f8x.js` de 200 KB en
 una sola línea no puede auditar nada, y tampoco puede saber si ese bundle corresponde al código del
@@ -117,8 +117,8 @@ Reglas del patrón:
 
 ## Decisión 6. Recomendaciones y marcado manual, sin detección automática
 
-La herramienta no asume DNI argentino: asume *documentos*. Y no propone rectángulos, sino que
-**explica qué tapar para que la persona marque**.
+La herramienta trabaja con documentos en general, con el DNI argentino como caso principal.
+**Explica qué tapar y la persona marca**, sin rectángulos propuestos.
 
 Las dos alternativas automáticas quedan descartadas por sus propias limitaciones (el detalle está
 en [DOCUMENTOS.md](DOCUMENTOS.md), sección 4):
@@ -133,8 +133,8 @@ El argumento decisivo es el mismo en los dos casos: **una propuesta automática 
 que ninguna.** El usuario apurado confirma el rectángulo sin mirar y se queda tranquilo, y un dato
 sensible que la persona *cree* cubierto y no lo está es el peor error posible de esta herramienta.
 
-Lo que sí hace `js/templates.js` es dar una guía en dos listas, **tapar** y **dejar visible**, con
-un criterio que no es "qué dato es sensible" (casi todos lo son) sino:
+Lo que sí hace `js/templates.js` es dar una guía en dos listas, **tapar** y **dejar visible**. Casi
+todos los datos son sensibles, así que el criterio es:
 
 > Ocultar lo que sirve para **hacerse pasar por vos**; dejar lo que sirve para **verificar que sos
 > vos**.
@@ -154,7 +154,7 @@ persona termina mandando el documento entero sin proteger.
 imagen cuya URL llevara datos, no está bloqueada: `img-src` necesita `'self'` para el ícono del
 sitio. Ese canal solo alcanza al servidor que ya entrega el código, así que no agrega un riesgo
 que no existiera. Una navegación de nivel superior hacia otro dominio tampoco la bloquea la CSP,
-pero es visible: la página se iría. La garantía sin letra chica sigue siendo la prueba de
+pero es visible: la página se iría. La comprobación que cubre todos los casos sigue siendo la prueba de
 desconexión.
 
 - El `sw.js` queda exento, porque necesita `connect-src 'self'` para cachear y sostener el modo
@@ -174,10 +174,10 @@ revocan y los canvas se vacían al reiniciar el flujo.
    `light` o `dark`. Se escribe solo si el usuario toca el selector; si nunca lo toca, no se guarda nada
    y el sitio sigue la preferencia del sistema.
 
-La promesa se enuncia con ese nivel de precisión a propósito. Un "sin `localStorage`" a secas sería
-más contundente, pero también falso, y una promesa de privacidad que el código contradice es peor
+Se enuncia con ese nivel de precisión a propósito. Un "sin `localStorage`" a secas sería
+más contundente, pero falso, y una afirmación de privacidad que el código contradice es peor
 que no tener la función. Decir "hay exactamente una clave, contiene una de dos palabras, se puede
-comprobar en el navegador" es además una señal de confianza más fuerte que una promesa absoluta.
+comprobar en el navegador" es algo que cualquiera puede verificar.
 
 ---
 
@@ -201,6 +201,7 @@ copiasegura/
 │   ├── redact.js         # relleno sólido y ruido criptográfico; deshacer
 │   ├── watermark.js      # patrón en mosaico + código de copia
 │   ├── export.js         # re-encode desde canvas, sin metadatos
+│   ├── sample.js         # documento de ejemplo dibujado por código (portada y práctica)
 │   ├── main.js           # orquestación y máquina de estados
 │   ├── navigation.js     # índice y progreso en las páginas de lectura
 │   └── demos.js          # demostración del ataque sobre texto pixelado
@@ -218,8 +219,8 @@ copiasegura/
 
 ```
 1. Cargar      → arrastrar/elegir archivo · el EXIF no sobrevive acá (re-render por canvas)
-2. Documento   → elegir tipo (DNI AR frente/dorso · genérico) · enderezado y recorte
-3. Proteger    → guía de qué tapar · el usuario marca las zonas · relleno destructivo
+2. Encuadrar   → enderezado y recorte por cuatro esquinas
+3. Proteger    → elegir tipo (DNI AR · genérico) · guía de qué tapar · el usuario marca las zonas · relleno destructivo
 4. Marcar      → destinatario, propósito y fecha → patrón en mosaico + código de copia
 5. Descargar   → PNG re-renderizado, nombre genérico, sin metadatos
 ```

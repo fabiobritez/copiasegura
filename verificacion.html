@@ -6,7 +6,7 @@
     <title>Cómo verificar que nada se sube · Copia Segura</title>
     <meta name="description" content="Guía en cuatro niveles para comprobar por tu cuenta que Copia Segura no transmite tus imágenes. Desde cortar el WiFi hasta capturar el tráfico de red.">
     <link rel="icon" type="image/svg+xml" href="assets/icono.svg">
-    <meta name="theme-color" content="#f4f7fb">
+    <meta name="theme-color" content="#f4f7fa">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/document.css">
     <script src="js/theme.js"></script>
@@ -14,7 +14,23 @@
 <body>
     <a class="skip-link" href="#content">Saltar al contenido</a>
 
-    <header class="header">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Copia Segura, volver a la herramienta">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 3 7 13v19c0 16 10.5 25.5 25 29 14.5-3.5 25-13 25-29V13Z" fill="#0b5cab"/>
+                <path d="M32 3 7 13v19c0 16 10.5 25.5 25 29Z" fill="#74acdf" opacity=".55"/>
+                <rect x="17" y="27" width="30" height="9" rx="2.5" fill="#0f172a"/>
+                <rect x="17" y="41" width="19" height="5" rx="2.5" fill="#ffffff" opacity=".9"/>
+                <rect x="40" y="41" width="7" height="5" rx="2.5" fill="#ffffff" opacity=".5"/>
+            </svg>
+            <span class="brand-name">Copia Segura</span>
+        </a>
+
+        <nav class="site-links" aria-label="Sitio">
+            <a class="secondary-link" href="como-funciona.html">Cómo funciona</a>
+            <a href="verificacion.html" aria-current="page">Cómo comprobarlo</a>
+        </nav>
+
         <button type="button" id="btnTheme" class="theme-toggle" aria-label="Cambiar a modo oscuro">
             <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true" fill="none"
                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -35,11 +51,10 @@
 
         <div class="doc-cover">
             <p class="category">Guía de verificación</p>
-            <h1>No confíes. Comprobalo.</h1>
+            <h1>Cómo comprobar que nada se sube</h1>
             <p class="lede">
-                Cualquier sitio puede afirmar que procesa tus datos localmente. Es exactamente lo
-                que diría también un sitio malicioso. Esta guía te enseña a comprobarlo por tu
-                cuenta, en cuatro niveles de rigor creciente.
+                Cuatro formas de comprobar por tu cuenta que la foto no sale de tu dispositivo. La
+                primera lleva dos minutos y no requiere conocimientos; las demás van más a fondo.
             </p>
         </div>
 
@@ -47,7 +62,8 @@
             <h4>Antes de empezar</h4>
             <p>
                 Usá una foto de prueba, no tu documento real. Sacale una foto a cualquier papel
-                escrito. Se verifica primero y se usan datos reales después, nunca al revés.
+                escrito, o elegí «Probá con un documento de ejemplo» en la portada de la
+                herramienta. Primero se verifica y después se usan datos reales.
             </p>
         </div>
 
@@ -102,7 +118,7 @@
                 <li><a href="#nivel3">Nivel 3: leer el código</a></li>
                 <li><a href="#nivel4">Nivel 4: capturar la red desde afuera</a></li>
                 <li><a href="#hashes">Comprobar que el sitio sirve el código publicado</a></li>
-                <li><a href="#local">La versión que no depende de ninguna promesa</a></li>
+                <li><a href="#local">Usarla desde tu computadora, sin el sitio</a></li>
                 <li><a href="#limites">Los límites de esta verificación</a></li>
                 <li><a href="#reportar">Si encontrás algo</a></li>
             </ol>
@@ -113,9 +129,8 @@
             <h2><span class="number">Nivel 01 · dos minutos</span>La prueba de la desconexión</h2>
 
             <p>
-                Si la herramienta funciona con internet desconectado, no puede haber subido nada.
-                No es una cuestión de confianza sino de física: no hay forma de que un archivo viaje
-                por una conexión que no existe.
+                Si la herramienta funciona con internet desconectado, no puede haber subido nada:
+                un archivo no puede viajar por una conexión que no existe.
             </p>
 
             <ol>
@@ -308,8 +323,8 @@
             </p>
 
             <p>
-                Sacar datos de una pestaña del navegador requiere sí o sí alguna de estas
-                primitivas de JavaScript. No existe otra forma:
+                Para sacar datos de una pestaña del navegador hace falta alguna de estas primitivas
+                de JavaScript:
             </p>
 
             <div class="figure-frame">
@@ -420,7 +435,7 @@
                 </div>
                 <figcaption>
                     <b>Figura 3.</b> Un solo carácter de diferencia produce huellas completamente
-                    distintas. No hay término medio: o es el mismo archivo o no lo es. Las huellas
+                    distintas, así que la comparación solo puede dar igual o distinto. Las huellas
                     del ejemplo son reales y se pueden reproducir:
                     <code>printf 'Copia Segura' | sha256sum</code> y
                     <code>printf 'Copia segura' | sha256sum</code>.
@@ -444,10 +459,10 @@ sha256sum copiasegura/index.html</code></pre>
 
         <!-- ============================================================ -->
         <section class="section" id="local">
-            <h2><span class="number">Recomendado</span>La versión que no depende de ninguna promesa</h2>
+            <h2><span class="number">Recomendado</span>Usarla desde tu computadora, sin el sitio</h2>
 
             <p>
-                Si querés sacar la confianza de la ecuación por completo, no uses el sitio hosteado:
+                Si preferís no depender de lo que sirva este sitio, podés usarla desde una copia local:
             </p>
 
             <ol>
@@ -457,17 +472,17 @@ sha256sum copiasegura/index.html</code></pre>
             </ol>
 
             <p>
-                Un archivo local que ya auditaste y que corre sin conexión no puede traicionarte.
-                Además te blinda ante un cambio futuro: <b>verificar hoy no dice nada sobre lo que
+                Una copia local que ya revisaste y que corre sin conexión no cambia sola. Eso también
+                te cubre ante un cambio futuro del sitio: <b>verificar hoy no dice nada sobre lo que
                 se despliegue mañana</b>. Para uso recurrente, es la forma recomendada.
             </p>
         </section>
 
         <!-- ============================================================ -->
         <section class="section" id="limites">
-            <h2><span class="number">Honestidad</span>Los límites de esta verificación</h2>
+            <h2><span class="number">Alcance</span>Los límites de esta verificación</h2>
 
-            <p>Una guía honesta tiene que decir también lo que no cubre.</p>
+            <p>Lo que estas pruebas no cubren:</p>
 
             <ul>
                 <li><b>La verificación tiene fecha de vencimiento.</b> Comprobás el código que se
@@ -477,13 +492,13 @@ sha256sum copiasegura/index.html</code></pre>
                     maliciosos, una extensión de navegador hostil o el equipo comprometido, ninguna
                     página web puede protegerte. La seguridad de esta herramienta presupone un
                     dispositivo sano.</li>
-                <li><b>Esto protege el tránsito, no el destino.</b> La herramienta evita que la foto
-                    se filtre durante la edición. Lo que haga con ella quien la reciba después está
-                    fuera de su alcance. De ahí la importancia de la marca de agua con destinatario
-                    y propósito, explicada en
+                <li><b>Lo que haga quien recibe la copia.</b> La herramienta evita que la
+                    foto se filtre durante la edición; lo que pase después de mandarla queda fuera
+                    de su alcance. Para eso está la marca de agua con destinatario y propósito,
+                    explicada en
                     <a href="como-funciona.html#marca">cómo funciona</a>.</li>
-                <li><b>Verificar que no se sube no es verificar que se tapa bien.</b> Son dos
-                    propiedades distintas. Esta guía cubre la primera; la segunda se argumenta en
+                <li><b>Que el tapado sea irreversible es otra comprobación.</b> Esta guía
+                    cubre que la foto no se sube; lo del tapado está explicado en
                     <a href="como-funciona.html#reversible">por qué desenfocar no alcanza</a>.</li>
             </ul>
         </section>
@@ -515,11 +530,11 @@ sha256sum copiasegura/index.html</code></pre>
     </main>
 
     <footer class="footer">
-        <a href="https://github.com/fabiobritez/copiasegura" target="_blank" rel="noopener noreferrer">Código fuente</a>
-        <span aria-hidden="true">·</span>
+        <a href="index.html">La herramienta</a>
         <a href="como-funciona.html">Cómo funciona</a>
-        <span aria-hidden="true">·</span>
+        <a href="verificacion.html">Comprobá la privacidad</a>
         <a href="terminos.html">Términos</a>
+        <a href="https://github.com/fabiobritez/copiasegura" target="_blank" rel="noopener noreferrer">Código fuente</a>
     </footer>
     <script src="js/navigation.js"></script>
 </body>

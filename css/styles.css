@@ -7,173 +7,106 @@
 /*
  * styles.css - Styles specific to the tool (index.html).
  * The shared foundations live in base.css, loaded before this file.
- */
-
-/* ---------- header ---------- */
-
-.header {
-  position: relative;
-  text-align: center;
-  margin: 0.5rem 0 1.25rem;
-}
-
-/* ---------- cover ----------
  *
- * Full on step 1, collapsed to a compact bar from step 2 on: once the user is
- * editing, the canvas needs the vertical space more than the branding does.
+ * Two states, switched by `body.working` (set by main.js from step 2 on):
+ *   cover    -> the page explains itself and asks for one thing, the photo.
+ *   working  -> the page gets out of the way: a slim sticky bar with the
+ *               progress, the photo, and the controls of the current step.
  */
 
-.brand {
-  display: flex;
-  flex-direction: column;
+/* ---------- structure ---------- */
+
+main {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  flex: 1;
+}
+
+.site-header {
+  /* Lines the bar up with the content column on wide screens. */
+  padding-inline: max(var(--gutter), calc((100vw - 70rem) / 2));
+}
+
+body.working .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- progress ----------
+ *
+ * Wide screens: the five names in a row; finished steps are buttons that
+ * take you back. Phones: the name of the current step, "paso 2 de 5", and
+ * five segments, because five names do not fit.
+ */
+
+.progress-nav {
+  display: none;
+  flex: 1;
+  min-width: 0;
   align-items: center;
-  gap: 0.55rem;
-  padding: 1.6rem 0 0.4rem;
-}
-
-.brand-mark {
-  width: 3.1rem;
-  height: 3.1rem;
-  flex: none;
-  filter: drop-shadow(0 3px 8px rgba(29, 78, 216, 0.28));
-}
-
-.header h1 {
-  font-size: 1.9rem;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  color: var(--text);
-}
-
-.brand-tagline {
-  font-size: 0.98rem;
-  line-height: 1.5;
-  color: var(--text-muted);
-  max-width: 26rem;
-}
-
-.brand-points {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.4rem 1.1rem;
-  list-style: none;
-  margin-top: 0.2rem;
-  font-size: 0.78rem;
-  color: var(--text-muted);
 }
 
-.brand-points li {
+body.working .progress-nav {
   display: flex;
-  align-items: center;
-  gap: 0.35rem;
 }
 
-/* Checkmark drawn in CSS so the list stays plain text in the markup. The
-   rotation makes the glyph wider than its layout box, hence the margin. */
-.brand-points li::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.7rem;
-  margin-right: 0.28rem;
-  border: solid var(--green-text);
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg) translateY(-0.06rem);
-}
-
-/* Collapsed state, from step 2 on. */
-body.working .brand {
-  flex-direction: row;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.2rem 0 0;
-}
-
-body.working .brand-mark {
-  width: 1.5rem;
-  height: 1.5rem;
-  filter: none;
-}
-
-body.working .header h1 {
-  font-size: 1.1rem;
-  letter-spacing: -0.02em;
-}
-
-body.working .brand-tagline,
-body.working .brand-points {
+body.working .site-links {
   display: none;
 }
 
-@media (max-width: 420px) {
-  .brand {
-    padding-top: 1rem;
-  }
-
-  .header h1 {
-    font-size: 1.6rem;
-  }
-
-  .brand-tagline {
-    font-size: 0.92rem;
-  }
-}
-
-/* Discreet link under the upload zone. */
-.aside-link {
-  margin-top: 1.1rem;
-  text-align: center;
-  font-size: 0.88rem;
-}
-
-.aside-link a {
-  color: var(--text-muted);
-  text-decoration: none;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 1px;
-}
-
-.aside-link a:hover {
-  color: var(--blue-text);
-  border-bottom-color: var(--blue-light);
+.step-label {
+  display: none;
 }
 
 #steps {
   display: flex;
-  justify-content: center;
-  gap: 0.25rem;
-  margin-top: 1rem;
+  gap: 0.2rem;
   list-style: none;
-  flex-wrap: wrap;
 }
 
-#steps li {
+#steps button {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  padding: 0.2rem 0.5rem;
+  gap: 0.4rem;
+  min-height: 0;
+  padding: 0.3rem 0.65rem 0.3rem 0.35rem;
   border-radius: 99px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+#steps button:disabled {
+  opacity: 1;
+  cursor: default;
 }
 
 #steps .num {
   display: grid;
   place-items: center;
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.45rem;
+  height: 1.45rem;
   border-radius: 50%;
-  background: var(--border);
-  color: var(--text-muted);
-  font-weight: 700;
+  border: 1.5px solid var(--border);
   font-size: 0.75rem;
+  font-weight: 700;
   flex: none;
 }
 
+#steps li.done button {
+  color: var(--text);
+}
+
 #steps li.done .num {
-  background: var(--blue-light);
-  font-size: 0;           /* hides the number and leaves only the tick */
+  background: var(--blue);
+  border-color: var(--blue);
+  font-size: 0; /* hides the number and leaves only the tick */
 }
 
 #steps li.done .num::after {
@@ -182,377 +115,592 @@ body.working .brand-points {
   font-size: 0.8rem;
 }
 
-#steps li.active {
-  background: rgba(59, 130, 246, 0.14);
-  color: var(--blue-text);
-  font-weight: 600;
+#steps li.done button:not(:disabled):hover {
+  background: var(--blue-soft);
+}
+
+#steps li.active button {
+  background: var(--blue-soft);
+  color: var(--text);
+  font-weight: 700;
 }
 
 #steps li.active .num {
   background: var(--blue);
+  border-color: var(--blue);
   color: #fff;
 }
 
-/* On small screens only the current step name is shown: the five full names
-   do not fit and wrapped the line. */
-@media (max-width: 560px) {
-  #steps li:not(.active) .step-name {
+@media (max-width: 47.99rem) {
+  body.working .brand-name {
     display: none;
+  }
+
+  .progress-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .step-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .step-label strong {
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  #steps {
+    gap: 0.25rem;
+  }
+
+  #steps li {
+    flex: 1;
+  }
+
+  /* Segments only: too small to be tapped, so they are not targets. The
+     "Volver" button of each step does that job on a phone. */
+  #steps button {
+    display: block;
+    width: 100%;
+    height: 4px;
+    min-height: 0;
+    padding: 0;
+    border-radius: 2px;
+    background: var(--border);
+    pointer-events: none;
+  }
+
+  #steps .num,
+  #steps .step-name {
+    display: none;
+  }
+
+  #steps li.done button,
+  #steps li.active button {
+    background: var(--blue);
   }
 }
 
-/* ---------- structure ---------- */
+/* ---------- cover ---------- */
 
-main {
-  width: 100%;
-  max-width: 46rem;
-  margin: 0 auto;
-  flex: 1;
+.cover {
+  display: grid;
+  gap: 2rem;
+  padding: 1.5rem 0 2.5rem;
 }
 
-.step {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.25rem;
-  margin-bottom: 1rem;
+.cover h1 {
+  max-width: 13em;
+  font-size: clamp(2.1rem, 1.3rem + 3.9vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.step h2 {
-  font-size: 1.1rem;
-  margin-bottom: 0.75rem;
+.cover h1:focus {
+  outline: none;
 }
 
-.help {
-  font-size: 0.9rem;
+.cover-lede {
+  max-width: 33rem;
+  margin-top: 1rem;
+  font-size: 1.08rem;
+  line-height: 1.55;
   color: var(--text-muted);
-  margin-bottom: 0.9rem;
 }
 
-.success {
-  color: var(--green-text);
-  font-size: 0.9rem;
-  margin: 0.5rem 0;
-}
-
-/* ---------- upload ---------- */
-
+/* The one thing this page asks for. A real button, so it is reachable and
+   announced as one; the dashed frame says "you can also drop it here". */
 .upload-zone {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
-  border: 2px dashed var(--blue-light);
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 33rem;
+  margin-top: 1.6rem;
+  padding: 1.5rem 1rem 1.2rem;
+  border: 2px dashed var(--celeste);
   border-radius: var(--radius);
-  padding: 2.2rem 1rem;
+  background: var(--panel);
+  color: var(--text-muted);
+  font-weight: 400;
   text-align: center;
-  cursor: pointer;
-  color: var(--blue-text);
   transition: background 0.2s, border-color 0.2s;
 }
 
-.upload-zone small {
-  color: var(--text-muted);
+.upload-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: var(--radius-small);
+  background: var(--blue);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+
+.upload-action svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.upload-hint {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* Dragging and pasting only exist with a mouse and a keyboard. */
+@media (pointer: coarse) {
+  .upload-hint-mouse {
+    display: none;
+  }
 }
 
 .upload-zone:hover,
-.upload-zone:focus-visible,
 .upload-zone.dragover {
-  background: rgba(59, 130, 246, 0.07);
-  border-color: var(--blue);
+  background: var(--blue-soft);
+  border-color: var(--blue-light);
+}
+
+.upload-zone:hover .upload-action {
+  transform: translateY(-1px);
+}
+
+.cover-alt {
+  margin-top: 0.9rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.3rem;
+  list-style: none;
+  margin-top: 1.4rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.trust li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Checkmark drawn in CSS so the list stays plain text in the markup. */
+.trust li::before {
+  content: "";
+  width: 0.38rem;
+  height: 0.68rem;
+  margin: 0 0.15rem 0.15rem;
+  border: solid var(--green-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* The protected card. Its corner radius is the one of a real ID-1 card
+   (3.18 mm on 85.6 x 54 mm), which is why it is two percentages. */
+.cover-art {
+  min-width: 0;
+}
+
+.cover-art canvas {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  aspect-ratio: 1000 / 631;
+  margin: 0 auto;
+  border-radius: 3.7% / 5.9%;
+  background: #f6f9fc;
+  box-shadow:
+    0 1px 1px rgba(15, 31, 48, 0.14),
+    0 22px 44px -16px rgba(15, 31, 48, 0.42);
+  transform: rotate(-2.2deg);
+}
+
+.cover-art figcaption {
+  max-width: 30rem;
+  margin: 1.5rem auto 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (min-width: 56rem) {
+  .cover {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3.5rem;
+    padding: 3.5rem 0 4.5rem;
+  }
+
+  /* Next to the card the headline has half the width, so it is sized by
+     the column and not by the window. */
+  .cover h1 {
+    font-size: clamp(2.4rem, 4.1vw, 3.4rem);
+  }
+}
+
+/* ---------- cover sections ---------- */
+
+.how,
+.proof,
+.faq {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.how h2,
+.proof h2,
+.faq h2 {
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.4rem;
+}
+
+/* Numbered because it is a sequence: these are the five steps of the tool,
+   in the order they happen. */
+.how-list {
+  display: grid;
+  gap: 1.1rem;
+  list-style: none;
+  counter-reset: how;
+}
+
+.how-list li {
+  counter-increment: how;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  column-gap: 0.75rem;
+}
+
+.how-list li::before {
+  content: counter(how);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.how-list h3 {
+  font-size: 1rem;
+  line-height: 2rem;
+}
+
+.how-list p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+@media (min-width: 56rem) {
+  .how-list {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+  }
+
+  .how-list li {
+    grid-template-columns: 1fr;
+  }
+
+  .how-list li::before {
+    grid-row: auto;
+    margin-bottom: 0.6rem;
+  }
+
+  .how-list h3 {
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+  }
+}
+
+.proof p {
+  max-width: 40rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+/* Numbered because the order matters: cutting the connection has to come
+   before using the tool for the test to mean anything. */
+.proof-steps {
+  max-width: 40rem;
+  margin: 0.8rem 0 0.9rem 1.3rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.proof-steps li {
+  padding-left: 0.3rem;
+}
+
+.proof-steps li + li {
+  margin-top: 0.3rem;
+}
+
+.proof-steps li::marker {
+  font-weight: 700;
+  color: var(--blue-text);
+}
+
+.proof a,
+.faq a {
+  color: var(--blue-text);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.faq details {
+  max-width: 44rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq details:first-of-type {
+  border-top: 1px solid var(--border);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus that becomes a minus when the answer is open. */
+.faq summary::after {
+  content: "+";
+  flex: none;
+  width: 1.5rem;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.faq details[open] summary::after {
+  content: "−";
+}
+
+.faq details p {
+  padding: 0 2rem 1.1rem 0;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.faq code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--text);
+}
+
+/* ---------- working: one step at a time ---------- */
+
+.step:not(.load) {
+  padding-top: 1.1rem;
+}
+
+.step-header {
+  margin-bottom: 1rem;
+}
+
+.step-header h2 {
+  font-size: clamp(1.35rem, 1.05rem + 1.5vw, 1.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.step-header h2:focus {
   outline: none;
 }
 
-/* ---------- templates ---------- */
-
-.template-list {
-  display: grid;
-  gap: 0.5rem;
-  margin-bottom: 0.9rem;
-}
-
-.template-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.65rem 0.8rem;
-  cursor: pointer;
-}
-
-.template-card:has(input:checked) {
-  border-color: var(--blue);
-  background: rgba(59, 130, 246, 0.07);
-}
-
-.template-card input {
-  margin-top: 0.25rem;
-  accent-color: var(--blue);
-}
-
-.template-card span {
-  display: flex;
-  flex-direction: column;
-}
-
-.template-card small {
+.step-goal {
+  max-width: 40rem;
+  margin-top: 0.3rem;
   color: var(--text-muted);
+}
+
+/* Destroying data is the one step that deserves a warning colour. */
+.step.hide .step-goal {
+  color: var(--red-text);
+}
+
+.sample-banner {
+  margin-top: 0.9rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-small);
+  background: var(--blue-soft);
+  font-size: 0.9rem;
+}
+
+/*
+ * The workspace: photo and controls. Stacked on a phone, in the order
+ * intro (only if the step has one), photo, controls. Side by side on a wide screen, with the photo
+ * pinned so it stays in view while the controls scroll.
+ */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.intro,
+.controls {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.stage {
+  min-width: 0;
+  padding: 0.6rem;
+  border-radius: var(--radius);
+  background: var(--stage);
+}
+
+@media (max-width: 59.99rem) {
+  /* On a phone every pixel of width is photo: the mat bleeds to the edges. */
+  .stage {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: 0.5rem;
+    border-radius: 0;
+  }
+}
+
+@media (min-width: 60rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1.55fr) minmax(19rem, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "stage intro"
+      "stage controls";
+    gap: 0 2rem;
+  }
+
+  /* Only the step that needs something read before the photo has an intro.
+     The spacing is its own margin, so a step without one leaves no hole. */
+  .intro {
+    grid-area: intro;
+    margin-bottom: 0.9rem;
+  }
+
+  .controls {
+    grid-area: controls;
+  }
+
+  .stage {
+    grid-area: stage;
+    align-self: start;
+    position: sticky;
+    top: 4.6rem;
+  }
+}
+
+.help {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.help-minor {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 /* ---------- canvas ---------- */
 
-/* Slot that main.js moves the canvas into on each step. No margin of its
-   own: the spacing comes from .canvas-area. */
-.canvas-slot {
-  display: contents;
-}
-
 .canvas-area {
-  background: var(--panel-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 0.75rem;
-  margin-bottom: 1rem;
   display: flex;
   justify-content: center;
 }
 
 #canvas,
 #finalCanvas {
-  border-radius: 6px;
-  touch-action: none; /* dragging on the image must not scroll the page */
+  display: block;
   max-width: 100%;
+  border-radius: 4px;
+  touch-action: none; /* dragging on the image must not scroll the page */
 }
 
-/* ---------- what-to-cover guide ---------- */
+/* In the framing step the cursor signals that corners can be grabbed. */
+.frame #canvas {
+  cursor: grab;
+}
 
-.guide-intro {
-  font-size: 0.88rem;
-  color: var(--text-muted);
+.frame #canvas:active {
+  cursor: grabbing;
+}
+
+.hide #canvas {
+  cursor: crosshair;
+}
+
+.stage-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
   margin-top: 0.6rem;
 }
 
-.guide-heading {
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-top: 1rem;
-  margin-bottom: 0.1rem;
-}
-
-.guide-heading.cover {
-  color: var(--red-text);
-}
-
-.guide-heading.keep {
-  color: var(--green-text);
-}
-
-.guide {
-  border: 1px solid var(--border);
-  background: var(--panel-subtle);
-  border-radius: var(--radius);
-  padding: 0.6rem 0.9rem;
-  margin-bottom: 0.9rem;
-  font-size: 0.9rem;
-}
-
-.guide summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--blue-text);
-}
-
-.guide-list {
-  list-style: none;
-  display: grid;
-  gap: 0.55rem;
-  margin-top: 0.7rem;
-}
-
-.guide-list li {
-  display: flex;
-  flex-direction: column;
-  border-left: 3px solid var(--border);
-  padding-left: 0.65rem;
-}
-
-.guide-list li.critical {
-  border-left-color: var(--red);
-}
-
-.guide-list li.critical strong::after {
-  content: " · imprescindible";
-  color: var(--red-text);
-  font-weight: 600;
-  font-size: 0.78rem;
-}
-
-#keepList li {
-  border-left-color: var(--green);
-}
-
-.guide-list span {
-  color: var(--text-muted);
-}
-
-/* ---------- marked zones ---------- */
-
-.zone-list {
-  list-style: none;
-  display: grid;
-  gap: 0.4rem;
-  margin-bottom: 0.9rem;
-}
-
-.zone-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.45rem 0.6rem;
-  font-size: 0.92rem;
-}
-
-.zone-item label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-}
-
-.zone-item input {
-  accent-color: var(--red);
-}
-
-.zone-item .remove {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  cursor: pointer;
-  padding: 0.15rem 0.4rem;
-  border-radius: 6px;
-}
-
-.zone-item .remove:hover {
-  background: #fef2f2;
-  color: var(--red);
-}
-
-.zone-empty {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  padding: 0.4rem 0.2rem;
-}
-
-.fill-options {
-  padding: 0.5rem 0;
-  font-size: 0.92rem;
-  display: flex;
-  gap: 1.2rem;
-  flex-wrap: wrap;
-}
-
-.fill-options legend {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  padding: 0 0.35rem;
-}
-
-.fill-options label {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  cursor: pointer;
-}
-
-.download-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  align-items: center;
-  margin-bottom: 0.9rem;
-}
-
-/* ---------- form ---------- */
-
-.form {
-  display: grid;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
-}
-
-.form label {
+.stage-hint {
+  margin-top: 0.6rem;
   font-size: 0.88rem;
-  font-weight: 600;
-  margin-bottom: -0.35rem;
-}
-
-.form input[type="text"] {
-  font: inherit;
-  font-weight: 400;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--panel-subtle);
-  color: var(--text);
-  transition: border-color 0.15s;
-}
-
-.form input[type="text"]::placeholder {
-  color: var(--text-muted);
-  opacity: 0.75;
-}
-
-.form input[type="text"]:focus {
-  outline: 2px solid var(--blue-light);
-  border-color: transparent;
-}
-
-.form input[type="range"] {
-  accent-color: var(--blue);
-}
-
-.code {
-  font-size: 0.9rem;
+  text-align: center;
   color: var(--text-muted);
 }
 
-.code output,
-.code strong {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+.stage-hint strong {
   color: var(--text);
-  letter-spacing: 0.06em;
 }
 
 /* ---------- buttons ---------- */
-
-.button-row {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.6rem;
-}
-
-.button-row.main {
-  justify-content: space-between;
-  margin-top: 1rem;
-  margin-bottom: 0;
-}
 
 button {
   font: inherit;
   font-weight: 600;
   border: none;
-  border-radius: 10px;
-  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-small);
+  padding: 0.65rem 1.15rem;
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
 }
 
 button:disabled {
@@ -561,17 +709,17 @@ button:disabled {
 }
 
 .primary {
-  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+  background: var(--blue);
   color: #fff;
 }
 
 .primary:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+  box-shadow: 0 4px 12px rgba(11, 92, 171, 0.35);
 }
 
 .secondary {
-  background: var(--panel-subtle);
+  background: var(--panel);
   color: var(--text);
   border: 1px solid var(--border);
 }
@@ -581,69 +729,203 @@ button:disabled {
   color: var(--blue-text);
 }
 
+.secondary.wide {
+  width: 100%;
+  border-color: var(--blue-text);
+  color: var(--blue-text);
+}
+
 .tertiary {
   background: none;
   color: var(--text-muted);
 }
 
-.tertiary:hover {
+.tertiary:hover:not(:disabled) {
   color: var(--text);
 }
 
-.danger {
-  background: var(--red);
-  color: #fff;
+.tertiary.compact {
+  padding: 0.3rem 0.4rem;
+  font-size: 0.88rem;
 }
 
-.danger:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+/* Small tools that act on the photo itself, under it. */
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.88rem;
 }
 
-/* ---------- key item, always visible ---------- */
+.tool svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.tool:hover:not(:disabled) {
+  border-color: var(--blue-light);
+  color: var(--blue-text);
+}
+
+/* A button that reads as a link: for the lesser choice next to a big one. */
+.link-button {
+  min-height: 0;
+  padding: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--blue-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.button-row.main {
+  justify-content: space-between;
+}
+
+.button-row.main .primary {
+  flex: 1 1 auto;
+  max-width: 22rem;
+  margin-left: auto;
+}
+
+/*
+ * The way forward is always on screen: the action bar of each step sticks to
+ * the bottom of the viewport, so a long guide never pushes "continue" out of
+ * reach.
+ */
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-top: 0.4rem;
+  padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 59.99rem) {
+  .actions {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+}
+
+.confirm {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.8rem 0.9rem;
+  border-left: 4px solid var(--red);
+  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+  background: var(--red-soft);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.confirm .button-row {
+  justify-content: flex-end;
+}
+
+/* ---------- step 3: document type ---------- */
+
+.doc-type {
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* A switch between two options, not a list of cards. */
+.template-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--panel-subtle);
+}
+
+.template-card {
+  position: relative;
+  padding: 0.5rem 0.4rem;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Hidden from sight, still focusable and still announced. */
+.template-card input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.template-card:has(input:checked) {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(15, 31, 48, 0.18);
+}
+
+.template-card:has(input:focus-visible) {
+  outline: 3px solid var(--blue-light);
+  outline-offset: 1px;
+}
+
+/* ---------- step 3: the key item, always visible ---------- */
 
 .key-note {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  background: rgba(220, 38, 38, 0.07);
-  border-left: 4px solid var(--red);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  gap: 0.2rem;
   padding: 0.7rem 0.9rem;
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
+  border-left: 4px solid var(--red);
+  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+  background: var(--red-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
 .key-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
   color: var(--red-text);
 }
 
-/* ---------- zones header + counter ---------- */
+/* ---------- step 3: marked zones ---------- */
 
 .zones-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.5rem;
 }
 
 .zones-header h3 {
-  font-size: 0.95rem;
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  font-size: 0.98rem;
 }
 
 .counter {
   display: grid;
   place-items: center;
-  min-width: 1.6rem;
-  height: 1.6rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
   padding: 0 0.4rem;
   border-radius: 99px;
   background: var(--red);
@@ -657,14 +939,160 @@ button:disabled {
   color: var(--text-muted);
 }
 
-/* ---------- advanced options disclosure ---------- */
+.zone-list {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.zone-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.4rem 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--panel);
+  font-size: 0.93rem;
+}
+
+.zone-item label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 1;
+  cursor: pointer;
+}
+
+.zone-item input {
+  accent-color: var(--red);
+}
+
+.zone-item .remove {
+  padding: 0.3rem 0.6rem;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.zone-item .remove:hover {
+  background: var(--red-soft);
+  color: var(--red-text);
+}
+
+.zone-empty {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- step 3: what to cover and what to leave ----------
+ *
+ * The titles are always on screen: they are the checklist. The explanation
+ * of each one opens on demand, so nobody has to dig for the list itself.
+ */
+
+.guide {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.guide-intro {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.guide-heading {
+  margin-top: 1.1rem;
+  font-size: 0.95rem;
+}
+
+.guide-list {
+  list-style: none;
+  margin-top: 0.2rem;
+}
+
+.guide-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.guide-list summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  font-size: 0.93rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.guide-list summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The marker says what to do with the item: a bar like the ones the tool
+   draws for what gets covered, a tick for what stays. */
+.guide-list summary::before {
+  content: "";
+  flex: none;
+}
+
+.guide-list.to-cover summary::before {
+  width: 1.05rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--red);
+}
+
+.guide-list.to-keep summary::before {
+  width: 0.38rem;
+  height: 0.68rem;
+  margin: 0 0.42rem 0.15rem 0.25rem;
+  border: solid var(--green-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.guide-title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.guide-tag {
+  flex: none;
+  padding: 0.05rem 0.45rem;
+  border-radius: 99px;
+  background: var(--red-soft);
+  color: var(--red-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.guide-list summary::after {
+  content: "+";
+  flex: none;
+  width: 1.2rem;
+  text-align: center;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.guide-list details[open] summary::after {
+  content: "−";
+}
+
+.guide-list details p {
+  padding: 0 1.4rem 0.7rem 1.65rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ---------- step 3: advanced options ---------- */
 
 .advanced {
-  border: 1px solid var(--border);
-  background: var(--panel-subtle);
-  border-radius: var(--radius);
-  padding: 0.55rem 0.9rem;
-  margin-bottom: 0.9rem;
   font-size: 0.9rem;
 }
 
@@ -677,37 +1105,106 @@ button:disabled {
   color: var(--text);
 }
 
-.help-minor {
-  font-size: 0.83rem;
-  color: var(--text-muted);
-  margin-top: 0.4rem;
+.fill-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  padding: 0.6rem 0 0.3rem;
+  font-size: 0.92rem;
 }
 
-/* ---------- download options ---------- */
+.fill-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+/* ---------- step 4: form ---------- */
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.form label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: -0.4rem;
+}
+
+.form input[type="text"] {
+  width: 100%;
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--panel);
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+
+.form input[type="text"]::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.form input[type="text"]:focus {
+  outline: 2px solid var(--blue-light);
+  border-color: transparent;
+}
+
+.form input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+}
+
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -0.55rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.code {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Monospace here is not a style: it is a code someone will copy by hand. */
+.code output,
+.code strong {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+
+.code .link-button {
+  margin-left: 0.5rem;
+}
+
+.code-row {
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* ---------- step 5: download ---------- */
 
 .download-options {
   display: grid;
-  gap: 0.9rem;
-  margin-bottom: 0.9rem;
+  gap: 1rem;
 }
 
 .group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 1.1rem;
-  border: 1px solid var(--border);
-  background: var(--panel-subtle);
-  border-radius: var(--radius);
-  padding: 0.6rem 0.9rem;
-  font-size: 0.92rem;
+  gap: 0.45rem 1.2rem;
+  font-size: 0.93rem;
 }
 
-.group-title {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
+.group .field-label {
   width: 100%;
 }
 
@@ -718,8 +1215,21 @@ button:disabled {
   cursor: pointer;
 }
 
-.group input {
+.group input,
+.fill-options input {
   accent-color: var(--blue);
+}
+
+.download-done {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+  padding: 0.85rem 0.95rem;
+  border-left: 4px solid var(--green);
+  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+  background: var(--green-soft);
+  font-size: 0.93rem;
+  line-height: 1.5;
 }
 
 /* ---------- floating notice ---------- */
@@ -744,13 +1254,14 @@ button:disabled {
   animation: notice-in 0.2s ease-out;
 }
 
+/* Above the action bar, not on top of it. */
+body.working .notice {
+  bottom: 5.5rem;
+}
+
 @keyframes notice-in {
   from { opacity: 0; transform: translate(-50%, 0.6rem); }
   to   { opacity: 1; transform: translate(-50%, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .notice { animation: none; }
 }
 
 .notice-close {
@@ -768,73 +1279,14 @@ button:disabled {
   opacity: 1;
 }
 
-.button-row.centered {
-  justify-content: center;
-  margin-top: 0.75rem;
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    animation: none;
+  }
+
+  button,
+  .upload-zone,
+  .upload-action {
+    transition: none;
+  }
 }
-
-/* ---------- per-step header ----------
- *
- * Each step gets its own icon and colour, so it is obvious at a glance which
- * step you are on and what can be done there.
- */
-
-.step-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.9rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.step-header svg {
-  width: 2.1rem;
-  height: 2.1rem;
-  flex: none;
-  padding: 0.4rem;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.step-header h2 {
-  font-size: 1.15rem;
-  margin-bottom: 0.1rem;
-}
-
-.step-goal {
-  font-size: 0.87rem;
-  color: var(--text-muted);
-}
-
-/* One colour per step, to tell them apart at a glance. */
-.step          { --accent: var(--blue-text);  --accent-soft: rgba(59, 130, 246, 0.14); }
-.step.hide     { --accent: var(--red-text);   --accent-soft: rgba(220, 38, 38, 0.13); }
-.step.mark     { --accent: var(--violet);     --accent-soft: rgba(124, 58, 237, 0.15); }
-.step.download { --accent: var(--green-text); --accent-soft: rgba(21, 128, 61, 0.14); }
-
-.step.hide .step-header { border-bottom-color: rgba(220, 38, 38, 0.25); }
-
-/* Highlighted secondary button: the main action of a step that also offers
-   other actions. */
-.featured {
-  border-color: var(--blue-text) !important;
-  color: var(--blue-text);
-  font-weight: 700;
-}
-
-/* In the framing step the cursor signals that corners can be grabbed. */
-.frame #canvas {
-  cursor: grab;
-}
-
-.frame #canvas:active {
-  cursor: grabbing;
-}
-
-.hide #canvas {
-  cursor: crosshair;
-}
-
-

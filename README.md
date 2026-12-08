@@ -15,8 +15,7 @@ comprobarlo: esa comprobabilidad es la razón por la que el proyecto existe.
 
 ## Por qué se puede verificar
 
-Cualquier sitio puede afirmar que procesa los datos localmente. Es lo que diría también uno
-malicioso. Acá:
+Que el procesamiento es local se puede comprobar:
 
 - **El código que se sirve es el que se lee.** Sin empaquetador ni minificación.
 - **Funciona sin conexión.** Si procesa el documento con la red cortada, no pudo subirlo.
@@ -51,7 +50,7 @@ En el repositorio:
 
 Dos conclusiones que conviene conocer antes de usar la herramienta:
 
-- **Lo primero a tapar es el código de barras, no el número impreso.** El PDF417 contiene en texto
+- **Lo primero a tapar es el código de barras, antes que el número impreso.** El PDF417 contiene en texto
   plano el número de trámite, el nombre, el número de DNI y la fecha de nacimiento.
 - **Tapar de más también es un problema.** Si la copia queda inservible para el trámite, se la
   rechazan y la persona termina enviando el documento entero sin proteger.

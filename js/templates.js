@@ -13,7 +13,7 @@
  * then people end up sending the whole document unprotected.
  *
  * In Argentina the critical case is the "número de trámite" combined with the
- * DNI number: the key ANSES, AFIP, Mi Argentina, banks and phone carriers use
+ * DNI number: the key ANSES, ARCA (formerly AFIP), Mi Argentina, banks and phone carriers use
  * to validate identity online. It travels in plain text inside the PDF417/QR
  * code, so covering the printed number without covering the code is useless.
  *
@@ -40,7 +40,7 @@ const TEMPLATES = [
       {
         title: 'Número de trámite',
         detail:
-          'Junto con tu número de DNI es la llave para validar identidad en ANSES, AFIP, Mi Argentina, bancos y telefónicas. Es el dato más usado para abrir cuentas a nombre de otro.',
+          'Junto con tu número de DNI es la llave para validar identidad en ANSES, ARCA (ex AFIP), Mi Argentina, bancos y telefónicas. Es el dato más usado para abrir cuentas a nombre de otro.',
         critical: true,
       },
       {

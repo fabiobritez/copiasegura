@@ -6,7 +6,7 @@
     <title>Cómo funciona · Copia Segura</title>
     <meta name="description" content="Por qué ocultar datos de un documento de identidad importa, por qué desenfocar no alcanza, y cómo Copia Segura destruye la información en lugar de disimularla.">
     <link rel="icon" type="image/svg+xml" href="assets/icono.svg">
-    <meta name="theme-color" content="#f4f7fb">
+    <meta name="theme-color" content="#f4f7fa">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/document.css">
     <script src="js/theme.js"></script>
@@ -14,7 +14,23 @@
 <body>
     <a class="skip-link" href="#content">Saltar al contenido</a>
 
-    <header class="header">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Copia Segura, volver a la herramienta">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 3 7 13v19c0 16 10.5 25.5 25 29 14.5-3.5 25-13 25-29V13Z" fill="#0b5cab"/>
+                <path d="M32 3 7 13v19c0 16 10.5 25.5 25 29Z" fill="#74acdf" opacity=".55"/>
+                <rect x="17" y="27" width="30" height="9" rx="2.5" fill="#0f172a"/>
+                <rect x="17" y="41" width="19" height="5" rx="2.5" fill="#ffffff" opacity=".9"/>
+                <rect x="40" y="41" width="7" height="5" rx="2.5" fill="#ffffff" opacity=".5"/>
+            </svg>
+            <span class="brand-name">Copia Segura</span>
+        </a>
+
+        <nav class="site-links" aria-label="Sitio">
+            <a href="como-funciona.html" aria-current="page">Cómo funciona</a>
+            <a class="secondary-link" href="verificacion.html">Cómo comprobarlo</a>
+        </nav>
+
         <button type="button" id="btnTheme" class="theme-toggle" aria-label="Cambiar a modo oscuro">
             <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true" fill="none"
                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -40,6 +56,21 @@
                 Por qué una foto de tu documento vale más de lo que parece, por qué el desenfoque
                 y el pixelado no la protegen, y qué hace Copia Segura en su lugar.
             </p>
+        </div>
+
+        <div class="panel-fact">
+            <h4>Lo esencial, en un minuto</h4>
+            <ul>
+                <li>El número de DNI ya figura en facturas y contratos. Lo que abre puertas es juntarlo con el
+                    <b>número de trámite</b>, y el código de barras trae los dos.</li>
+                <li>El desenfoque y el pixelado se calculan a partir de lo que tapan, y por eso se pueden deshacer. Acá la zona se reemplaza por un relleno que no depende
+                    de lo que tapa, así que no queda nada que recuperar.</li>
+                <li>El archivo que descargás se genera de cero: sin ubicación, sin datos de la
+                    cámara y sin la miniatura de la foto original.</li>
+                <li>Nada se sube. Se comprueba cortando internet y usando la herramienta
+                    igual.</li>
+            </ul>
+            <p class="note-minor">El resto de la página es el detalle, con las fuentes.</p>
         </div>
 
         <nav class="toc" aria-labelledby="idx">
@@ -95,7 +126,7 @@
             <h3>Por qué el número de trámite es el dato crítico</h3>
 
             <p>
-                El número de documento no es secreto: figura en facturas, contratos y formularios.
+                El número de documento figura en facturas, contratos y formularios, así que mucha gente ya lo tiene.
                 Lo que convierte una foto en una llave es la combinación de ese número con el
                 <b>número de trámite</b>, que es lo que los organismos y las empresas usan para
                 confirmar que quien dice ser alguien tiene el documento en la mano.
@@ -157,7 +188,7 @@
 
             <p>
                 Casi todo el mundo que intenta protegerse tapa el número de trámite impreso y se
-                queda tranquilo. No alcanza, y el motivo es que el documento lleva los mismos datos
+                queda tranquilo. Pero el documento lleva los mismos datos
                 escritos dos veces: una en tinta, para que los leas vos, y otra en un código de
                 barras, para que los lea una máquina.
             </p>
@@ -244,9 +275,8 @@
             <div class="panel-fact panel-alert">
                 <h4>Consecuencia práctica</h4>
                 <p>
-                    El primer objetivo al proteger una copia no es el número impreso: es el código
-                    de barras o QR. El número impreso es secundario, porque su contenido ya viaja
-                    dentro del código.
+                    Lo primero que hay que tapar en una copia es el código de barras o QR. El número
+                    impreso viene después, porque su contenido ya viaja dentro del código.
                 </p>
             </div>
         </section>
@@ -256,10 +286,9 @@
             <h2><span class="number">Sección 03</span>Por qué desenfocar no alcanza</h2>
 
             <p>
-                La intuición dice que si un dato se ve borroso, está protegido. Es falsa, y el
-                motivo es matemático: el desenfoque y el pixelado <b>no eliminan información, la
-                redistribuyen</b>. Todo lo que hacen es una transformación, y una transformación se
-                puede intentar deshacer.
+                Un dato borroso parece protegido, pero el desenfoque y el pixelado <b>conservan la
+                información: la redistribuyen</b> entre los píxeles vecinos. Son transformaciones, y
+                una transformación se puede intentar deshacer.
             </p>
 
             <h3>El desenfoque</h3>
@@ -275,9 +304,9 @@
 
             <p>
                 El pixelado es peor de lo que parece, porque cada bloque del mosaico es literalmente
-                <b>el promedio de los píxeles que tapa</b>. Es decir: el bloque es una medición
-                directa del contenido oculto. No hay que invertir nada complicado; alcanza con
-                probar candidatos.
+                <b>el promedio de los píxeles que tapa</b>. Es decir, el bloque es una medición
+                directa del contenido oculto, y alcanza con probar candidatos hasta que uno
+                coincida.
             </p>
 
             <figure class="figure">
@@ -315,15 +344,14 @@
                     </svg>
                 </div>
                 <figcaption>
-                    <b>Figura 3.</b> La diferencia no es de grado sino de naturaleza. Las tres
-                    primeras técnicas <b>transforman</b> el contenido y por lo tanto conservan
+                    <b>Figura 3.</b> Las tres primeras técnicas <b>transforman</b> el contenido y por lo tanto conservan
                     información sobre él. Las dos últimas lo <b>reemplazan</b> por algo que no
-                    depende del original: no hay nada que recuperar porque no queda nada.
+                    depende del original, así que no queda nada que recuperar.
                 </figcaption>
             </figure>
 
             <p>
-                Esto no es una conjetura. En 2016, investigadores de la Universidad de California
+                Hay trabajos publicados que lo demuestran. En 2016, investigadores de la Universidad de California
                 en San Diego publicaron un trabajo revisado por pares que reconstruye texto
                 pixelado y desenfocado usando modelos ocultos de Markov. Su conclusión es
                 explícita: el mosaico y el desenfoque <em>«no son enfoques viables para
@@ -344,9 +372,9 @@
                 <p>
                     En 2007, Interpol identificó a un prófugo revirtiendo el efecto de remolino con
                     el que había distorsionado su rostro en una serie de fotografías. El remolino
-                    reordenaba los píxeles sin destruirlos, y por lo tanto era invertible. Toda
-                    técnica que transforma en lugar de reemplazar es una promesa de reversibilidad
-                    futura: lo que hoy resiste, mañana puede no resistir.
+                    reordenaba los píxeles sin destruirlos, y por lo tanto era invertible. Una
+                    técnica que transforma el contenido puede resistir hoy y dejar de hacerlo
+                    cuando aparezca un ataque mejor.
                 </p>
             </div>
         </section>
@@ -373,7 +401,7 @@
             </ol>
 
             <p>
-                No hace falta invertir ninguna operación. Alcanza con probar: los dígitos posibles
+                Alcanza con probar: los dígitos posibles
                 son diez, y un documento estandarizado como el DNI usa una tipografía conocida.
             </p>
 
@@ -412,8 +440,8 @@
             <p>
                 Para contrastar: aplicado sobre una zona con relleno sólido, el mismo ataque no
                 tiene nada con qué comparar. Todos los candidatos producen el mismo resultado, un
-                rectángulo opaco, y por lo tanto ninguno se distingue de los demás. No es que sea
-                difícil de romper: es que no hay información que recuperar.
+                rectángulo opaco, y por lo tanto ninguno se distingue de los demás. No queda
+                información que recuperar.
             </p>
         </section>
 
@@ -433,7 +461,7 @@
 
             <p>
                 Si se cumple, la salida no contiene información sobre el contenido oculto, y no hay
-                ataque posible: no porque sea costoso, sino porque no queda nada que atacar. Copia
+                ataque posible, porque no queda nada que atacar. Copia
                 Segura ofrece únicamente dos técnicas, y las dos lo cumplen.
             </p>
 
@@ -464,10 +492,9 @@
             </p>
 
             <p>
-                El desenfoque y el pixelado no están disponibles en la herramienta. La decisión fue
-                eliminarlos del código, no ofrecerlos con una advertencia: una opción insegura con
-                un cartel al lado es una trampa para el usuario apurado, que es precisamente el
-                usuario al que hay que proteger.
+                El desenfoque y el pixelado no están disponibles en la herramienta. Se
+                eliminaron del código en vez de ofrecerlos con una advertencia, porque quien está
+                apurado no lee advertencias y es a quien más hay que proteger.
             </p>
 
             <h3>Destructivo sobre el original, no sobre la vista previa</h3>
@@ -538,8 +565,8 @@
                     </svg>
                 </div>
                 <figcaption>
-                    <b>Figura 5.</b> El archivo no era lo que aparentaba. Este tipo de falla no se
-                    detecta mirando la imagen: hay que mirar los bytes.
+                    <b>Figura 5.</b> El archivo no era lo que aparentaba. Para detectar este tipo de
+                    falla hay que mirar los bytes del archivo; en la imagen no se ve.
                 </figcaption>
             </figure>
 
@@ -574,8 +601,8 @@
 
             <p>
                 El recorrido completo de la imagen, desde que se abre hasta que se descarga, ocurre
-                dentro del navegador. No hay servidor que reciba nada porque no hay servidor: el
-                sitio son archivos estáticos.
+                dentro del navegador. El sitio son archivos estáticos, sin un
+                servidor de aplicación que pueda recibir la foto.
             </p>
 
             <figure class="figure">
@@ -630,7 +657,7 @@
             <p>
                 La aplicación no contiene ninguna de las funciones que permitirían enviar datos:
                 <code>fetch</code>, <code>XMLHttpRequest</code>, <code>sendBeacon</code>,
-                <code>WebSocket</code> ni formularios. Pero no hace falta creer en eso. El servidor
+                <code>WebSocket</code> ni formularios. Además, el servidor
                 envía una directiva <code>Content-Security-Policy</code> con
                 <code>default-src 'self'</code> y <code>connect-src 'none'</code>. La primera impide
                 que la página contacte cualquier dominio externo, incluso para cargar una imagen. La
@@ -723,15 +750,13 @@
                     invisible sería vender una seguridad que no existe.
                 </p>
             </div>
-        </section>
 
             <h3>Qué tan removible es</h3>
 
             <p>
-                Conviene separar dos cosas que suelen confundirse: <b>la marca de agua no protege los
-                datos, eso lo hace el ocultamiento</b>. La marca aporta disuasión y atribución. Y a
-                diferencia del relleno destructivo, que es irreversible, una marca visible sí se
-                puede atacar.
+                Conviene separar dos cosas que suelen confundirse: <b>los datos los protege el
+                ocultamiento</b>; la marca aporta disuasión y atribución. El relleno destructivo es
+                irreversible, y una marca visible se puede atacar.
             </p>
 
             <p>
@@ -747,15 +772,15 @@
             <p>
                 Un dato más útil todavía: el relleno generativo de propósito general, el que usan las
                 aplicaciones de consumo para borrar objetos, rinde bastante peor en esta tarea
-                concreta (17,97 dB en el mismo conjunto de prueba). Remover esta marca no es apretar
-                un botón en una app: requiere un modelo especializado.
+                concreta (17,97 dB en el mismo conjunto de prueba). Para remover esta marca hace falta
+                un modelo especializado.
             </p>
 
             <p>Lo que la ubica en la categoría difícil:</p>
 
             <ul>
-                <li>Cubre el documento entero en mosaico. No es un logo en una esquina que se
-                    resuelve recortando.</li>
+                <li>Cubre el documento entero en mosaico, así que recortar una esquina no la
+                    quita.</li>
                 <li>Se superpone a propósito sobre las zonas de alto detalle, así que removerla
                     obliga a reconstruir contenido cuyo valor depende de ser exacto.</li>
                 <li>El código se repite muchas veces: hay que eliminar todas las instancias.</li>
@@ -764,10 +789,10 @@
             </ul>
 
             <p>
-                <b>Y el límite, sin adornos:</b> difícil no es imposible. Alguien con un modelo
+                <b>El límite:</b> alguien con un modelo
                 especializado y motivación suficiente puede remover buena parte de la marca, y ahí la
-                atribución se debilita. Lo que no se debilita es el ocultamiento, que es donde vive la
-                protección real.
+                atribución se debilita. El ocultamiento sigue intacto, y es lo que protege
+                los datos.
             </p>
         </section>
 
@@ -776,9 +801,7 @@
             <h2><span class="number">Sección 09</span>Cómo verificar que nada se sube</h2>
 
             <p>
-                Cualquier sitio puede afirmar que procesa los datos localmente. Es exactamente lo
-                que diría también un sitio malicioso. Por eso la afirmación importante no es la
-                promesa sino el método para comprobarla.
+                Que el procesamiento es local se puede comprobar, y hay tres maneras de hacerlo.
             </p>
 
             <h3>La prueba de la desconexión</h3>
@@ -787,8 +810,8 @@
                 Es la más simple y la más difícil de refutar. Abrí la herramienta, esperá a que
                 cargue, <b>cortá la conexión a internet</b> (modo avión, apagar el wifi,
                 desenchufar el cable) y usala igual. Si podés cargar la foto, tapar los datos y descargar el
-                resultado sin conexión, no hubo transmisión posible. No es una cuestión de
-                confianza: no hay forma de que un archivo viaje por una conexión que no existe.
+                resultado sin conexión, no hubo transmisión posible: un archivo no puede viajar por una
+                conexión que no existe.
             </p>
 
             <h3>Mirar el tráfico</h3>
@@ -821,18 +844,17 @@
             <h2><span class="number">Sección 10</span>Lo que esta herramienta no puede hacer</h2>
 
             <p>
-                Una explicación honesta tiene que incluir los límites. Copia Segura no protege
-                contra:
+                Copia Segura no protege contra:
             </p>
 
             <ul>
                 <li><b>El destinatario legítimo.</b> Si le mandás la copia a alguien y esa persona
                     la usa mal o la filtra, la herramienta no puede impedirlo. La marca de agua
-                    ayuda a identificar el origen de la filtración, no a evitarla.</li>
+                    sirve para saber de dónde salió la filtración, pero no la evita.</li>
                 <li><b>Un dispositivo comprometido.</b> Si tenés programas maliciosos o una
                     extensión de navegador hostil, ninguna página web puede protegerte. La seguridad
                     de esta herramienta presupone un equipo sano.</li>
-                <li><b>Lo que decidas dejar visible.</b> La herramienta no juzga: si dejás a la
+                <li><b>Lo que decidas dejar visible.</b> Si dejás a la
                     vista un dato que no correspondía, va a quedar a la vista.</li>
                 <li><b>Copias anteriores.</b> Si ya mandaste el documento sin proteger, esa imagen
                     sigue circulando. Proteger las copias futuras no recupera las pasadas.</li>
@@ -939,11 +961,11 @@
     </main>
 
     <footer class="footer">
-        <a href="https://github.com/fabiobritez/copiasegura" target="_blank" rel="noopener noreferrer">Código fuente</a>
-        <span aria-hidden="true">·</span>
-        <a href="verificacion.html">Verificá la privacidad</a>
-        <span aria-hidden="true">·</span>
+        <a href="index.html">La herramienta</a>
+        <a href="como-funciona.html">Cómo funciona</a>
+        <a href="verificacion.html">Comprobá la privacidad</a>
         <a href="terminos.html">Términos</a>
+        <a href="https://github.com/fabiobritez/copiasegura" target="_blank" rel="noopener noreferrer">Código fuente</a>
     </footer>
 
     <script src="js/demos.js"></script>

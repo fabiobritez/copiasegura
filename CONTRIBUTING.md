@@ -68,7 +68,7 @@ Otras pautas:
 ## Documentar el porqué
 
 Cuando un cambio afecta una garantía de seguridad o de privacidad, el pull request tiene que
-actualizar la documentación correspondiente en el mismo commit. Una promesa que el código
+actualizar la documentación correspondiente en el mismo commit. Una afirmación que el código
 contradice es peor que no tener la función.
 
 ## Pull requests

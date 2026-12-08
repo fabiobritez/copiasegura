@@ -19,5 +19,5 @@ tenerla.
 4. **Capturar la red desde afuera** (máximo rigor): con mitmproxy o Wireshark, donde la página no
    tiene injerencia.
 
-Y la recomendación que hace innecesario confiar en cualquier promesa: descargar el repositorio y
-usar la herramienta localmente, sin conexión.
+Y la forma recomendada para uso recurrente: descargar el repositorio y usar la herramienta
+localmente, sin conexión.

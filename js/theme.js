@@ -38,7 +38,7 @@
     root.dataset.theme = theme;
     // Tints the mobile browser bar so it matches the theme.
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f172a' : '#f4f7fb');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1420' : '#f4f7fa');
   }
 
   applyTheme(readStored() || systemPreference());

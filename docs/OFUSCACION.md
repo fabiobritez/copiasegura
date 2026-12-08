@@ -1,8 +1,8 @@
 # Modelo de amenazas de la ofuscación
 
-Este documento justifica cada elección técnica del proceso de ocultamiento. La pregunta que responde
-no es "¿se ve tapado?" sino **"¿puede alguien, con las técnicas conocidas hoy, recuperar lo que se
-tapó?"**, y también: *¿qué información se escapa por caminos que no son los píxeles?*
+Este documento justifica cada elección técnica del proceso de ocultamiento. Responde dos
+preguntas: **¿puede alguien, con las técnicas conocidas hoy, recuperar lo que se tapó?** y *¿qué
+información se escapa por caminos que no son los píxeles?*
 
 **Adversario asumido:** quien recibe la imagen final o la encuentra filtrada. Tiene la imagen
 completa a resolución original, tiempo ilimitado, herramientas públicas de reconstrucción y
@@ -16,7 +16,7 @@ número de trámite). No tiene acceso al dispositivo del usuario.
 ### Desenfoque (blur): no forma parte del código
 
 El desenfoque es una convolución: cada píxel de salida es un promedio ponderado de sus vecinos. Eso
-significa que **la información no se destruye, se redistribuye**. Ataques conocidos:
+significa que **la información se conserva, redistribuida entre los píxeles vecinos**. Ataques conocidos:
 
 - **Deconvolución**: si se estima el kernel, y los kernels típicos son pocos y conocidos, el proceso
   se invierte total o parcialmente. Cuanto más suave el desenfoque, más trivial.
@@ -33,13 +33,14 @@ ataque de diccionario con los promedios por bloque. Con la tipografía conocida 
 identidad, es un escenario favorable para el atacante.
 
 > Antecedente ilustrativo: en 2007 Interpol identificó a un prófugo revirtiendo el efecto "swirl"
-> con el que distorsionaba su cara, porque la distorsión reordenaba píxeles sin destruirlos. Toda
-> técnica que *transforma* en lugar de *reemplazar* es una promesa de reversibilidad futura.
+> con el que distorsionaba su cara, porque la distorsión reordenaba píxeles sin destruirlos. Una
+> técnica que *transforma* el contenido puede resistir hoy y dejar de hacerlo cuando aparezca un
+> ataque mejor.
 
 ### Relleno sólido: la opción por defecto
 
 La zona se sobreescribe con un color constante. La información mutua entre la salida y el contenido
-tapado es **cero**: no hay nada que invertir, no hay nada que comparar. Es la única familia de
+tapado es **cero**, así que no hay nada que invertir ni que comparar. Es la única familia de
 técnicas categóricamente segura, y por eso es la opción por defecto.
 
 ### Relleno con ruido criptográfico: alternativa equivalente
@@ -99,8 +100,8 @@ Cualquiera escanea ese código con un celular y obtiene todo eso, sin importar c
 negros haya sobre el frente. Lo mismo vale para la MRZ, que por diseño es una transcripción legible
 por máquina de los datos del documento, y para el código QR de la serie 2023 en adelante.
 
-Consecuencia para el producto: **el objetivo número uno del ocultamiento es el código, no el texto
-impreso.** El número de trámite impreso es secundario, porque su contenido ya viaja dentro del
+Consecuencia para el producto: **lo primero que hay que tapar es el código.** El número de
+trámite impreso viene después, porque su contenido ya viaja dentro del
 código. Por eso la guía de la interfaz marca el código y la MRZ como *imprescindibles* y los lista
 primero (ver [DOCUMENTOS.md](DOCUMENTOS.md)).
 
@@ -119,8 +120,8 @@ Objetivo: si la copia aparece donde no debía, **identificar a qué destinatario
 
 ### Qué protege la marca, y qué no
 
-Conviene separar dos funciones que suelen confundirse. **La marca de agua no protege los datos: eso
-lo hace el ocultamiento.** Lo que la marca aporta es disuasión y atribución, es decir, saber a quién se
+Conviene separar dos funciones que suelen confundirse. **Los datos los protege el
+ocultamiento.** La marca aporta disuasión y atribución, es decir, saber a quién se
 le entregó la copia que apareció donde no debía.
 
 Esa distinción importa porque la marca sí es atacable, mientras que el relleno destructivo no lo es.
@@ -143,7 +144,7 @@ captura de pantalla. Prometer un rastreo invisible sería vender una seguridad q
 ### Qué tan removible es la marca visible
 
 Existe un campo de investigación dedicado a removerlas. Los resultados publicados permiten ubicar el
-riesgo con precisión en lugar de especular.
+riesgo con precisión.
 
 Leng et al. (AAAI 2025) evaluaron marcas de **gran área**, que es la categoría de la que se usa acá,
 y reportan que los modelos existentes "todavía tienen dificultades" con ellas. Sobre su conjunto de
@@ -153,26 +154,24 @@ quedan diferencias perceptibles.
 
 Un dato más útil todavía: el inpainting genérico, del tipo que usan las herramientas de consumo para
 "borrar objetos", rinde mucho peor en esta tarea. LaMa obtiene PSNR 17,97 y SSIM 0,68 en el mismo
-conjunto. Remover esta marca no es cuestión de apretar un botón en una app: requiere un modelo
-especializado.
+conjunto. Para remover esta marca hace falta un modelo especializado.
 
 **Qué hace que esta marca esté en la categoría difícil:**
 
-- Cubre el documento entero en mosaico, no es un logo en una esquina que se resuelve recortando.
+- Cubre el documento entero en mosaico, así que recortar una esquina no la quita.
 - Se superpone deliberadamente a las zonas de alto detalle (fotografía, campos de texto, MRZ), así
   que removerla obliga a reconstruir contenido cuyo valor depende de ser exacto.
-- El código de copia se repite muchas veces: hay que eliminar todas las instancias, no una.
+- El código de copia se repite muchas veces: hay que eliminar todas las instancias.
 - Sobre un documento, los artefactos del inpainting son visibles para quien lo verifica, y una
   imagen retocada pierde valor frente a un destinatario que exige ver la marca.
 
-**Y el límite, dicho sin adornos:** difícil no es imposible. Alguien con un modelo especializado y
+**El límite:** alguien con un modelo especializado y
 motivación suficiente puede remover buena parte de la marca. La función de atribución se debilita
-frente a ese adversario. Lo que no se debilita es el ocultamiento, que es donde vive la protección
-real.
+frente a ese adversario. El ocultamiento sigue intacto, y es lo que protege los datos.
 
 ## 5. Fuera del alcance
 
-Para honestidad del modelo, la herramienta no protege contra:
+La herramienta no protege contra:
 
 - el destinatario legítimo que usa mal los datos que sí necesitaba ver;
 - un dispositivo comprometido (malware, extensión maliciosa) en el momento de la edición;
