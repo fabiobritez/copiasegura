@@ -207,12 +207,25 @@ function resetEditing() {
   $('#downloadMsg').textContent = '';
 }
 
+/*
+ * The field never keeps the chosen photo. A browser that finds the same file
+ * already selected fires `cancel` instead of `change`, and the page would sit
+ * on the cover as if nothing had been picked. That happens when the browser
+ * restores the field on its own after coming back to the page, so the field is
+ * emptied both after reading the file and right before opening the picker.
+ */
 $('#fileInput').addEventListener('change', (e) => {
-  loadFile(e.target.files[0]);
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (file) loadFile(file);
 });
 
 const dropZone = $('#uploadZone');
-dropZone.addEventListener('click', () => $('#fileInput').click());
+dropZone.addEventListener('click', () => {
+  const input = $('#fileInput');
+  input.value = '';
+  input.click();
+});
 // relatedTarget is null when the pointer leaves the window altogether.
 window.addEventListener('dragleave', (e) => {
   if (!e.relatedTarget) dropZone.classList.remove('dragover');
